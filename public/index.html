@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf9f5">
+  <meta name="description" content="Una pregunta antes de abrir tu regalo de Año Nuevo.">
+  <title>¿Me amas? · Tú & Yo</title>
+  <link rel="icon" href="assets/corazon.png" type="image/png">
+  <link rel="preload" href="assets/fonts/caveat.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="entrada.css">
+  <link rel="stylesheet" href="movimiento.css">
+  <script src="entrada.js" defer></script>
+</head>
+<body>
+  <main class="notebook" aria-labelledby="question">
+    <div class="binder-holes" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="note">
+      <div class="collage">
+        <div class="doodle doodle-hearts" aria-hidden="true"><span>♡</span><span>♡</span></div>
+        <div class="doodle doodle-spark" aria-hidden="true">✧</div>
+        <h1 class="question" id="question" aria-label="¿Me amas?">
+          <span class="collage-row" aria-hidden="true">
+            <span class="pencil-mark mark-start">¿</span><span class="cut cut-M">M</span><span class="cut cut-e">e</span>
+          </span>
+          <span class="collage-row collage-row-bottom" aria-hidden="true">
+            <span class="cut cut-a">a</span><span class="cut cut-m">m</span><span class="cut cut-a2">a</span><span class="cut cut-s">s</span><span class="pencil-mark mark-end">?</span>
+          </span>
+        </h1>
+        <div class="pencil-underline" aria-hidden="true"></div>
+      </div>
+
+      <div class="answers" id="answers" role="group" aria-label="Respuestas">
+        <a class="answer answer-yes" id="answer-yes" href="album.html">Sí <span aria-hidden="true">♡</span></a>
+        <button class="answer answer-no" id="answer-no" type="button">No</button>
+      </div>
+      <p class="answer-status" id="answer-status" role="status"></p>
+    </div>
+  </main>
+</body>
+</html>

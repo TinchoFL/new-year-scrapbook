@@ -1,0 +1,35 @@
+@media (prefers-reduced-motion: no-preference) {
+  :is(.collage-row, .cut-word) > :is(.cut, .pencil-mark, .cut-letter, .cut-punctuation) {
+    animation: cutout-wiggle var(--cut-cycle, 4.1s) steps(1, end)
+      calc(var(--cut-phase, -.35s) + var(--line-phase, 0s) + var(--word-phase, 0s)) infinite;
+  }
+
+  :is(.collage-row, .cut-word) > :nth-child(2n) {
+    --cut-cycle: 4.65s;
+    --cut-phase: -1.3s;
+    --cut-wiggle: -2.2deg;
+  }
+
+  :is(.collage-row, .cut-word) > :nth-child(3n) {
+    --cut-cycle: 3.55s;
+    --cut-phase: -2.55s;
+    --cut-wiggle: 1.7deg;
+  }
+
+  :is(.collage-row, .cut-word) > :nth-child(4n) {
+    --cut-cycle: 5.1s;
+    --cut-phase: -3.6s;
+    --cut-wiggle: 2.8deg;
+  }
+
+  :is(.collage-row, .cut-line):nth-child(2) { --line-phase: -.95s; }
+  .cut-word:nth-child(even) { --word-phase: -.65s; }
+}
+
+@keyframes cutout-wiggle {
+  0%, 20%, 47%, 70%, 85%, 100% { transform: none; }
+  24%, 74% { transform: translate(-.013em, -.016em) rotate(var(--cut-wiggle, 2.5deg)); }
+  29% { transform: translate(.012em, .012em) rotate(calc(var(--cut-wiggle, 2.5deg) * -.75)); }
+  34% { transform: translate(0, -.008em) rotate(calc(var(--cut-wiggle, 2.5deg) * .45)); }
+  79% { transform: rotate(calc(var(--cut-wiggle, 2.5deg) * -.4)); }
+}

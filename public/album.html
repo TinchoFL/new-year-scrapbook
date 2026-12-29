@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffefa">
+  <meta name="description" content="Un álbum de Año Nuevo para volver a ver los recuerdos del año.">
+  <title>Gracias por este año · Álbum de Año Nuevo</title>
+  <link rel="icon" href="assets/corazon.png" type="image/png">
+  <link rel="preload" href="assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/cormorant-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="movimiento.css">
+  <script src="recuerdos.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a class="brand" href="#inicio" aria-label="Tú y yo, inicio">
+        <span class="brand-icon" aria-hidden="true">♡</span>
+        <span>Tú <i>y</i> yo</span>
+      </a>
+      <nav class="navigation" aria-label="Navegación principal">
+        <a href="#inicio" aria-current="location">Inicio</a>
+        <a href="#recuerdos">Recuerdos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="sky-sparks" aria-hidden="true"></div>
+      <div class="hero-inner wrap">
+        <div class="hero-copy">
+          <h1 class="cut-title" id="hero-title" data-collage="0">
+            <span class="cut-line">Gracias</span>
+            <span class="cut-line">por este año</span>
+          </h1>
+          <p class="hero-description">antes de que sean las 12 quiero que veas todo lo que vivimos este año :)</p>
+          <div class="hero-actions">
+            <a class="button button-primary" id="start-album" href="#recuerdos">Abrir nuestro álbum <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="countdown" aria-label="Cuenta regresiva para Año Nuevo">
+            <p class="countdown-heading"><span aria-hidden="true">✧</span> <span id="countdown-title">Hasta el <span data-new-year>2027</span></span></p>
+            <div class="countdown-clock" id="countdown-clock" role="timer">
+              <span><b data-time="days">00</b><small>Días</small></span>
+              <span><b data-time="hours">00</b><small>Horas</small></span>
+              <span><b data-time="minutes">00</b><small>Min</small></span>
+              <span><b data-time="seconds">00</b><small>Seg</small></span>
+            </div>
+          </div>
+        </div>
+        <div class="cover-collage">
+          <div class="cover-ribbons" aria-hidden="true"></div>
+          <span class="cover-star cover-star-top" aria-hidden="true">✦</span>
+          <span class="cover-star cover-star-bottom" aria-hidden="true">✧</span>
+          <div class="cover-print cover-print-night">
+            <img src="assets/fuegos-movil.webp" width="738" height="887" alt="" fetchpriority="high">
+            <span>por muchos años más</span>
+          </div>
+          <div class="cover-print cover-print-memory">
+            <div class="cover-memory-photo" id="cover-memory-photo"><span class="photo-icon"></span></div>
+            <span>Tú y yo ♡</span>
+          </div>
+          <p class="cover-note">momentos <br>para guardar</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="memories section" id="recuerdos" aria-labelledby="memories-title" data-view="pages">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow centered-eyebrow"><span aria-hidden="true">✧</span> Nuestro álbum <span aria-hidden="true">✧</span></p>
+          <h2 class="cut-title" id="memories-title" data-collage="3">
+            <span class="cut-line">Lo que</span>
+            <span class="cut-line">vivimos.</span>
+          </h2>
+          <p>Hay momentos que dan ganas de vivir dos veces.</p>
+        </div>
+        <div class="album-views" role="group" aria-label="Vista del álbum">
+          <button class="filter" type="button" id="view-pages" aria-pressed="true" aria-controls="album-chapter gallery">Mes a mes</button>
+          <button class="filter" type="button" id="view-gallery" aria-pressed="false" aria-controls="gallery-filters gallery">Álbum completo</button>
+        </div>
+        <div class="album-chapter" id="album-chapter">
+          <div class="chapter-heading" role="status">
+            <p id="chapter-position"></p>
+            <h3 id="chapter-title"></h3>
+          </div>
+          <div class="chapter-controls">
+            <button class="button button-outline" type="button" id="chapter-prev" aria-label="Mes anterior" aria-controls="gallery"><span class="arrow-left" aria-hidden="true">↑</span> <span>Anterior</span></button>
+            <button class="button button-primary" type="button" id="chapter-next" aria-controls="gallery"><span id="chapter-next-label">Siguiente mes</span> <span class="arrow-right" aria-hidden="true">↑</span></button>
+          </div>
+        </div>
+        <div class="gallery-toolbar" id="gallery-filters" hidden>
+          <div class="filters" id="filters" role="group" aria-label="Filtrar recuerdos por meses"></div>
+          <p class="gallery-count" id="gallery-count" role="status"></p>
+        </div>
+        <div class="gallery-grid" id="gallery"></div>
+        <p class="empty-chapter" id="empty-chapter" hidden>Este mes todavía espera su primera foto.</p>
+        <div class="gallery-actions">
+          <button class="button button-outline" type="button" id="gallery-toggle" aria-controls="gallery" aria-expanded="false" hidden>
+            <span id="gallery-toggle-label">Ver todos los recuerdos</span>
+            <span aria-hidden="true">↓</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="#inicio" aria-label="Tú y yo, volver al inicio">
+        <span class="brand-icon" aria-hidden="true">♡</span>
+        <span>Tú <i>y</i> yo</span>
+      </a>
+      <p>Por todo lo que nos queda por vivir.</p>
+      <a class="back-to-top" href="#inicio">Volver arriba <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox-inner">
+      <button class="icon-button lightbox-close" id="lightbox-close" type="button" aria-label="Cerrar foto" autofocus>×</button>
+      <div class="lightbox-media" id="lightbox-media"></div>
+      <div class="lightbox-controls">
+        <button class="icon-button" id="lightbox-prev" type="button" aria-label="Foto anterior"><span class="arrow-left" aria-hidden="true">↑</span></button>
+        <div class="lightbox-caption" aria-live="polite">
+          <h2 id="lightbox-title"></h2>
+          <p id="lightbox-caption"></p>
+        </div>
+        <button class="icon-button" id="lightbox-next" type="button" aria-label="Foto siguiente"><span class="arrow-right" aria-hidden="true">↑</span></button>
+      </div>
+    </div>
+  </dialog>
+
+  <canvas id="celebration" aria-hidden="true"></canvas>
+</body>
+</html>
