@@ -1,13 +1,13 @@
-# Álbum de Año Nuevo
+# New Year’s Scrapbook
 
-Un sitio estático con una entrada de recortes animados, una cuenta regresiva y 48 espacios para fotos. El álbum se puede recorrer mes a mes o filtrar por trimestre.
+A static site with an animated cutout intro, a countdown to midnight, and 48 photo placeholders. Browse the album month by month or filter it by quarter.
 
-Abre `public/index.html` en un navegador o sirve la carpeta `public` con `python3 -m http.server 3000 --directory public`.
+Open `public/index.html` in your browser or serve the `public` folder with `python3 -m http.server 3000 --directory public`.
 
-## Personalizar
+## Customize
 
-- Cambia `anio` en `public/recuerdos.js`. La cuenta regresiva usa la medianoche del 1 de enero en la hora local de quien abre el sitio.
-- Guarda las imágenes en `public/assets/fotos/` y agrega una entrada por foto al arreglo `fotos`. Usa `mes` del 1 al 12 y `archivo` con la ruta relativa. Puedes incluir `titulo`, `detalle` y `alt`.
-- El álbum muestra al menos 48 espacios. Si agregas más fotos, la galería se amplía y la primera foto por orden cronológico aparece en la portada.
+- Set `anio` in `public/recuerdos.js`. The countdown ends at midnight on January 1 in each visitor’s local time.
+- Save your images in `public/assets/fotos/` and add one entry per photo to the `fotos` array. Set `mes` to a month number from 1 to 12 and `archivo` to the image’s relative path. The `titulo`, `detalle`, and `alt` fields are optional.
+- The album has room for at least 48 photos and expands if you add more. The first photo in chronological order appears on the cover.
 
-Las fuentes y sus licencias están en `public/assets/fonts/`.
+The fonts and their licenses are in `public/assets/fonts/`.
